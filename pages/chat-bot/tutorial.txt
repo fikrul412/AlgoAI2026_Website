@@ -1,0 +1,339 @@
+TITLE=AI Chatbot 🤖
+TINGKAT KESULITAN=Menengah
+DURASI=3–5 Jam
+
+===
+
+STEP=Gambaran Umum
+🤖 Selamat datang di proyek AI Chatbot!
+
+Dalam tutorial ini, Anda akan belajar cara membuat aplikasi chatbot desktop menggunakan <b> Python </b> dan <b> PyQt5 </b> 😁. Gambar di bawah adalah tampilan aplikasi yang akan kita buat!
+
+[IMAGE]
+chat-bot.gif
+[/IMAGE]
+
+===
+
+STEP=Tujuan Pembelajaran
+
+Apa aja yang akan kita pelajari? 🧐:
+
+[LIST]
+<b> Membuat aplikasi komputer dengan PyQt5 </b>
+<b> Belajar menggunakan API Chat Bot Gemini </b>
+<b> Menggabungkan Aplikasi komputer dengan Chat Bot Gemini 😲  </b>
+[/LIST]
+
+[IMAGE]
+letsgo.png
+[/IMAGE]
+
+===
+
+STEP=Persiapan
+<b style="color:#86EFAC;"> Pastika semua tahap yang ada di dalam bagian ini sudah disiapkan! (Dikatakan dengan nada lembut ✨) </b>
+[IMAGE]
+thingking.png
+[/IMAGE]
+Sebelum memulai proyeknya, ada beberapa hal yang harus kalian siapkan dulu:
+
+[LIST]
+Python 3.10 atau versi lebih baru
+VS Code
+Koneksi internet
+[/LIST]
+
+Kalau belum ada VSCode atau Python, cara installnya bisa lihat di sini: <b> <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=o_z4adzq-x4"> Cara install VSCode dan Python </a> </b>
+
+<b style="color:#86EFAC;">Kalau kalian sudah punya VSCode, matikan ekstensi Algonovanya ketika sedang mengerjakan proyek</b>
+
+[IMAGE]
+ste1.png
+[/IMAGE]
+
+[IMAGE]
+ste2.png
+[/IMAGE]
+
+
+Jika semua yang ada di atas sudah selesai disiapkan, bisa lanjut ke tahap berikutnya 😄.
+Jika ada kendala bisa chat ke tutor masing-masing 😉.
+===
+
+STEP=Buat Folder Proyek
+
+<b> Untuk membuat folder proyek coding, perhatikan video berikut: </b>
+
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/vzsCxCaa2Jg"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+
+===
+
+STEP=Install Library yang dibutuhkan
+
+<b> Untuk panduan cara menginstall libray Python bisa dilihat pada video berikut. </b>
+
+~
+
+
+Daftar library yang harus diinstall ada di bawah videonya.
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/fQNr8KxG6yY"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+
+~  
+
+Daftar library yang harus diisntall:
+
+[CODE]
+pip install PyQt5
+pip install google-genai
+[/CODE]
+
+Verifikasi instalasi:
+
+[CODE]  
+pip list
+[/CODE]
+
+===
+
+STEP=Membuat Jendela Utama
+
+Kita buat dulu aplikasi dengan layar kosongnya dengan kode seperti berikut:
+
+[CODE]
+from PyQt5.QtWidgets import (
+   QApplication, QWidget
+)
+
+app = QApplication([])
+win = QWidget()      
+win.resize(700, 500)
+win.setWindowTitle('Isi judul aplikasi di sini')
+
+win.show()
+app.exec()
+[/CODE]
+
+Kalian letakkan kode ini di main.py dan coba jalankan, nanti akan keluar layar kosong seperti berikut
+[IMAGE]
+blank.png
+[/IMAGE]
+
+===
+
+STEP=Mengisi Widget
+
+Widget adalah bagian dari apliasi yang bisa kita interaksi, seperti tombol, kotak tulis, dll.
+Kita akan menambahkan dua widet ke dalam aplikasi kita, yaitu
+
+[IMAGE]
+prev.png
+[/IMAGE]
+
+Pertama, kita buat struktur menampilkan widgetnya secara vertikal dengan menggunakan VBoxLayout
+
+[IMAGE]
+sub-1.png
+[/IMAGE]
+
+Kemudian, kita import widget-widget yang diperlukan
+
+[IMAGE]
+sub-2.png
+[/IMAGE]
+
+Terakhir, kita tampilkan semua ke layar kita
+
+[IMAGE]
+sub-3.png
+[/IMAGE]
+
+
+Nanti hasil tampilannya akan seperti ini. Kalian bisa ganti-ganti warna widget dan yang lainnya di tutorial pada link berikut
+
+[IMAGE]
+sub-4.png
+[/IMAGE]
+
+===
+
+STEP= Membuat koneksi dengan API Gemini
+
+Berikut adalah tampilan dari cara kerja aplikasi kita untuk membuat respon chatbot dari AI Gemini:
+
+[IMAGE]
+tur.png
+[/IMAGE]
+
+Kita sudah membuat kode untuk tahap pertama, yaitu membuat tempat untuk menulis pesan. Selanjutnya, kita akan membuat kode untuk mengirim pesan tersebut ke Gemini 😁.
+
+Untuk mengirim pesan ke Gemini, kita akan menggunakan library genai yang sudah kita install sebelumnya
+
+
+[IMAGE]
+genai.png
+[/IMAGE]
+
+Berikutnya, kita buat koneksi dengan Gemini
+
+[IMAGE]
+conn.png
+[/IMAGE]
+
+
+Untuk membangun koneksi dengan kita memerlukan API key. API key adalah kunci rahasia yang kita perlukan untuk menggunakan layanan online seperti AI Gemini.
+
+[IMAGE]
+api-key.png
+[/IMAGE]
+
+===
+
+STEP= Membuat API Key dengan Google AI Studio
+
+Kita akan menggunakan Google AI Studio untuk mendapatkan API Key kita. Kalian bisa buka halamannya di link berikut: <a href= "https://aistudio.google.com/" target="_blank" rel="noopener noreferrer"> Google Ai Studio </a>
+
+Tampilannya seperti berikut, pastikan kalian sudah login ke akun google kalian masing-masing.
+[IMAGE]
+prev-g.png
+[/IMAGE]
+
+Jika ini pertama kali kalian menggunakan Google Ai Studio, akan ada tampilan agreement seperti berikut. Ceklis saja dan klik Continue.
+
+[IMAGE]
+agreement.png
+[/IMAGE]
+
+Jika sudah login, pindah ke bagian tab API Keys
+
+[IMAGE]
+prev-api.png
+[/IMAGE]
+
+Untuk membuat API keys yang baru klik tombol create API Keys.
+
+[IMAGE]
+create.png
+[/IMAGE]
+
+
+Isi nama API key kalian dan klik tombol "Create Key"
+
+[IMAGE]
+crt.png
+[/IMAGE]
+
+
+Kalian salin API key kalian dan paste ke projek kita sebelumnya.
+[IMAGE]
+salin.png
+[/IMAGE]
+
+[IMAGE]
+salin-2.png
+[/IMAGE]
+
+
+<b style="color:#86EFAC;"> *Note: Pastikan tidak membagikan API Key kalian ke siapa-siapa karena ini benar-benar rahasia!  </b>
+
+
+===
+
+STEP= Mengirim chat ke AI Gemini 
+
+
+Setelah API Key kita selesai dibuat, langkah selanjutnya adalah kita akan mengirimkan pesan yang diketik user ke AI Gemini 😁.
+
+Kita akan buat fungsi kirim_pesan seperti berikut:
+
+
+
+[CODE]
+def kirim_pesan():
+    user_message = input_box.text().strip()
+    if not user_message:
+        return
+    chat_display.append(f"<b>You:</b> {user_message}")
+    input_box.clear()
+    chat_display.append("<i>Assistant is thinking...</i>")
+    QApplication.processEvents()
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=user_message
+        )
+        bot_reply = response.text
+    except Exception as e:
+        bot_reply = f"Error: {e}"
+    chat_display.append(f"<b>Assistant:</b> {bot_reply}")
+    chat_display.append("")
+[/CODE]
+
+Tampilannya akan seperti ini jika sudan dibuat di dalam kode kalian:
+
+[IMAGE]
+send_msg.png
+[/IMAGE]
+
+
+Kemudian, kalian koneksikan ke tombolnya deh 😁.
+
+
+[IMAGE]
+sent-connect.png
+[/IMAGE]
+
+
+
+Sekarang, coba kalian gunakan aplikasinya, coba kirim beberapa pesan. Jika ada error coba jalankan ulang aplikasinya. Jika berhasiil dan tidak akan kendala, hasilnya akan seperti ini:
+
+[IMAGE]
+result.png
+[/IMAGE]
+
+<b style="color:#86EFAC;"> *Note: Jika ada kendala bisa kontak tutor kalian untuk bantuan :) </b>
+
+===
+
+STEP=Penutup 🎉
+
+Selamat! 🎊 Kalian sudah berhasil membuat aplikasi AI Chatbot pertama kalian menggunakan Python, PyQt5, dan Gemini AI 😎.
+
+Meskipun proyek ini sudah bisa digunakan, masih banyak hal menarik yang bisa kalian tambahkan agar chatbot kalian menjadi lebih keren dan lebih canggih lagi!
+
+Beberapa ide pengembangan yang bisa kalian coba:
+
+[LIST]
+🎨 Mengubah warna dan tampilan aplikasi agar lebih menarik
+🖼️ Menambahkan logo atau gambar pada aplikasi
+⌨️ Membuat tombol Enter untuk mengirim pesan
+💬 Menampilkan chat user dan AI dalam bentuk bubble seperti aplikasi chat sungguhan
+🕒 Menambahkan timestamp pada setiap pesan
+📝 Menyimpan riwayat percakapan ke file
+🤖 Mengubah karakter AI dengan memberikan instruksi khusus (misalnya AI Guru Matematika, AI Dokter, AI Chef, dll.)
+🌙 Menambahkan Dark Mode dan Light Mode
+⚡ Menggunakan threading agar aplikasi tidak freeze saat menunggu balasan AI
+📁 Membuat fitur membuka dan menyimpan percakapan
+[/LIST]
+
+Tidak ada batasan untuk kreativitas kalian! 😁
+
+Jika kalian berhasil menambahkan fitur baru yang menarik, jangan lupa untuk menunjukkannya kepada tutor kalian. Siapa tahu proyek kalian bisa menjadi inspirasi untuk teman-teman yang lain 🚀.
+
+Sampai jumpa di proyek berikutnya dan selamat berkarya! 🎉🤖

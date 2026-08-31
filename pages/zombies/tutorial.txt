@@ -1,0 +1,447 @@
+TITLE=Zombie Survival 🧟
+===
+
+STEP=Gambaran Umum
+
+🧟 Selamat datang di proyek Zombie Survival!
+
+Dalam tutorial ini, kalian akan membuat game sederhana menggunakan Python Turtle di mana pemain harus bertahan hidup dari kejaran zombie-zombie yang terus bertambah jumlahnya.
+
+[IMAGE]
+demo.gif
+[/IMAGE]
+
+🎮 Cara bermain:
+
+Gunakan tombol panah untuk bergerak
+Hindari semua zombie yang mengejar kalian
+Jangan keluar dari area permainan
+Bertahan selama mungkin untuk mendapatkan skor tertinggi
+
+Selama proyek ini kalian akan belajar:
+[LIST]
+✅ Object-Oriented Programming (OOP)
+✅ Pewarisan Class (Inheritance)
+✅ Event Keyboard
+✅ Perhitungan Sudut dengan Matematika
+✅ Collision Detection
+✅ Game Loop
+[/LIST]
+===
+
+STEP=Persiapan Program
+
+Projek ini akan dikerjakan dengan libray turtle di website Algonova. Pastikan sudah login di website algonova <a href = "https://learn.algonova.id/ target="_blank" rel="noopener noreferrer" "  >  Link Website Algonova </a>.
+
+Buka Laboratorium dan klik tombol "Buat proyek"
+
+[IMAGE]
+laboratory.png
+[/IMAGE]
+
+Masukkan nama modulnya.
+
+[IMAGE]
+nama.png
+[/IMAGE]
+
+Klikt tombol Oke.
+
+[IMAGE]
+okeoekoeko.png
+[/IMAGE]
+
+Kita akan mengerjakan proyeknya di sini :).
+
+
+[IMAGE]
+code.png
+[/IMAGE]
+
+===
+
+STEP=Mengimport turtle 
+
+Pertama, import semua modul yang dibutuhkan.
+
+[CODE]
+from turtle import *
+import math
+from random import randint
+[/CODE]
+
+📚 Penjelasan:
+[LIST]
+turtle digunakan untuk membuat karakter dan gambar di layar
+math digunakan untuk menghitung arah zombie
+randint() digunakan untuk membuat posisi zombie secara acak
+[/LIST]
+
+[IMAGE]
+1.png
+[/IMAGE]
+
+===
+
+STEP=Membuat Karakter
+
+Di dalam python untuk membuat objek kita memerlukan template/resepnya dulu 📜. Resep untuk membuat objek kita sebut sebagai class ( kalau masih bingung tentang apa itu class gpp, masih bisa lanjut 😀)
+[IMAGE]
+class.png
+[/IMAGE]
+
+Kita akan membuat class Karakter 👾, class ini kita gunakan sebagai template dari semua objek di dalam game kita 😀. Kode di bawah adalah template untuk semua objek di dalam game kita :). Kalian bisa lihat di bagian def __init__ adalah tempat untuk menyimpan data-data dari objek kita. 
+
+Karakter kita memiliki posisi <b> x </b> dan  <b>y </b>, <b>shape</b>, dan <b>color</b>. Kita akan buat karakter menjadi objek Turtle dengan membuatnya menjadi turunan dari kelas Turtle.
+
+Kodenya seperi berikut:
+
+[CODE]
+class Karakter(Turtle):
+    def __init__(self, x, y, shp, color):
+        super().__init__()
+        self.speed(-1)
+        self.penup()
+        self.goto(x, y)
+        self.shape(shp)
+        self.color(color)
+[/CODE]
+
+
+Kita letakkan di dalam kode kita.
+
+[IMAGE]
+karakter.png
+[/IMAGE]
+
+
+Sekarang saatnya membuat Player 🐢 dan Zombie 🧟 di dalam game kita.
+
+Kita akan membuat:
+
+[LIST]
+🎮 Satu buah Player
+
+🧟 Beberapa Zombie yang disimpan di dalam sebuah list bernama grup_musuh
+[/LIST]
+
+[IMAGE]
+makeObject.png
+[/IMAGE]
+Pada kode di atas:
+
+[LIST]
+Player dibuat tepat di tengah layar pada posisi (0, 0)
+Zombie dibuat sebanyak 3 buah
+Setiap Zombie muncul pada posisi yang berbeda secara acak 🎲
+[/LIST]
+
+Hasilnya akan seperti ini:
+
+[IMAGE]
+res1.png
+[/IMAGE]
+
+===
+
+STEP=Membuat Player Bergerak
+
+Saat ini Player kita sudah muncul di layar 🎮, tetapi masih diam dan belum bisa dikendalikan.
+
+Agar Player bisa bergerak, kita akan menambahkan beberapa fungsi ke dalam class Karakter 👾.
+
+[CODE]
+def move_up(self):
+    self.setheading(90)
+    self.forward(10)
+def move_down(self):
+    self.setheading(270)
+    self.forward(10)
+def move_left(self):
+    self.setheading(180)
+    self.forward(10)
+def move_right(self):
+    self.setheading(0)
+    self.forward(10)
+[/CODE]
+
+📚 Penjelasan:
+
+Sebelum bergerak, Turtle harus mengetahui arah yang akan dituju.
+
+Kita menggunakan fungsi setheading() untuk mengubah arah karakter.
+
+🧭 Arah pada Turtle:
+
+➡️ 0 derajat = Kanan
+
+⬆️ 90 derajat = Atas
+
+⬅️ 180 derajat = Kiri
+
+⬇️ 270 derajat = Bawah
+
+Setelah menentukan arah, kita menggunakan fungsi forward(10) untuk bergerak sejauh 10 pixel.
+
+Hasil kodenya seperti ini:
+
+[IMAGE]
+
+res2-1.png
+[/IMAGE]
+
+Sekarang kita perlu menghubungkan tombol keyboard dengan fungsi-fungsi yang baru saja dibuat ⌨️.
+
+Tambahkan kode berikut setelah membuat Player dan Zombie:
+
+[IMAGE]
+res2-2.png
+[/IMAGE]
+
+Sekarang, coba tekan layar turtlenya dan coba gerakkan playernya dengan panah di keyboard kalian :D.
+
+===
+
+STEP=Membuat Zombie Mengejar Player
+
+Saat ini Player 🎮 sudah bisa bergerak menggunakan keyboard. Namun Zombie kita masih diam di tempat 😴.
+
+Sekarang kita akan membuat Zombie menjadi lebih menyeramkan dengan kemampuan untuk mengejar Player ke mana pun ia pergi! 🧟‍♂️
+
+Untuk melakukannya, tambahkan fungsi berikut ke dalam class Karakter.
+
+[CODE]
+def chase(self, karakter):
+    dx = karakter.xcor() - self.xcor()
+    dy = karakter.ycor() - self.ycor()
+    angle = math.degrees(math.atan2(dy, dx))
+    self.setheading(angle)
+    self.forward(10)
+[/CODE]
+
+📚 Penjelasan:
+
+Fungsi ini akan:
+
+[LIST]
+🎯 Mencari posisi Player
+
+📐 Menghitung arah menuju Player
+
+🧟 Menghadap ke arah tersebut
+
+➡️ Bergerak maju mendekati Player
+[/LIST]
+
+Kita letakkan <b> def chase(self) </b> ke dalam kita hasilnya akan seperti berikut:
+[IMAGE]
+CHASEfungc.png
+[/IMAGE]
+
+Sekarang kita perlu menjalankan fungsi tersebut untuk setiap Zombie.
+
+Tambahkan kode berikut di dalam game loop:
+
+[IMAGE]
+gl.png
+[/IMAGE]
+
+Coba, jalankan hasilnya. Nanti, Zombie akan bergerak mengejar Player :D
+
+===
+
+STEP=Deteksi Tabarakan
+
+
+Sekarang Zombie 🧟 sudah bisa mengejar Player 🐢. Namun, saat Zombie berhasil menyentuh Player, belum ada yang terjadi.
+
+Agar game bisa mengetahui kapan Player tertangkap, kita perlu membuat sistem deteksi tabrakan (Collision Detection) 💥.
+
+Tambahkan fungsi berikut ke dalam class Karakter.
+
+[CODE]
+def is_collide(self, karakter):
+    jarak = self.distance(karakter.xcor(), karakter.ycor())
+    if jarak < 25:
+        return True
+[/CODE]
+
+
+Tambahkan ke dalam class Karakter:
+
+[IMAGE]
+ID_COL.png
+[/IMAGE]
+
+Sekarang, akan kita deteksi setiap musuh di dalam <b>  grup_musuh </b>  apakah ada yang bertabarakan dengan player:
+[IMAGE]
+cek_iterate.png
+[/IMAGE]
+
+
+Sekarang, coba jalankan kodenya dan lihat apakah ketika ada musuh yang bertabrkan dengan player, gamenya akan berhenti :)
+
+
+===
+
+STEP=Menambahkan Skor dan Zombie Selama Permainan
+
+Sekarang game kita sudah bisa mendeteksi ketika Player tertangkap oleh Zombie 🧟.
+
+Agar permainan menjadi lebih seru, kita akan menambahkan sistem skor dan membuat Zombie baru muncul selama permainan berlangsung.
+
+Pertama, buat variabel skor dan papan skor seperti berikut.
+
+[CODE]
+skor = 0
+skor_board = Turtle()
+skor_board.hideturtle()
+skor_board.penup()
+skor_board.goto(-200, 150)
+[/CODE]
+
+📚 Penjelasan:
+
+skor digunakan untuk menyimpan nilai skor pemain
+skor_board digunakan untuk menampilkan skor di layar
+
+Letakkan di dalam kode kita:
+
+[IMAGE]
+boardScore.png
+[/IMAGE]
+
+Kemudian, tampilkan ke dalam game kita :D.
+
+
+[IMAGE]
+addScore.png
+[/IMAGE]
+
+Jika kalian jalankan kodenya, akan muncul papan skor yang terus bertambah satu :).
+
+
+Tugas kita berikutnya adalah bagaimana cara terus manambahkan zombie agar game lebih menantang >:)
+
+[CODE]
+if skor % 5 == 0:
+    grup_musuh.append(Karakter(randint(-200, 200), randint(-200, 200), 'square', 'green'))
+[/CODE]
+
+Kiata akan buat sistem jika skor sudah mencapai kelipatan 5, kita akan menambahkan musuh baru ke dalam game kita :D.
+
+Jika diterapkan ke dalam kode kita, hasilnya akan seperti ini:
+[IMAGE]
+skormult.png
+[/IMAGE]
+
+
+Sekarang, kalian akan lihat zombienya akan terus bertambah setiap skor kelipata 5 >:).
+
+===
+
+STEP=Menambahkan Kondisi Kalah
+
+
+Saat ini Player 🐢 sudah bisa bergerak, Zombie 🧟 bisa mengejar Player, dan skor juga terus bertambah.
+
+Sekarang kita akan menambahkan kondisi kalah agar permainan dapat berakhir ketika Player melakukan kesalahan.
+
+Ada dua kondisi yang membuat Player kalah:
+
+[LIST]
+💥 Tertangkap Zombie
+🚧 Keluar dari area permainan
+[/LIST]
+
+Ketika Zombie berhasil menyentuh Player, tampilkan tulisan Game Over dan hentikan permainan.
+[CODE]
+skor_board.clear()
+skor_board.write("LOSE -  SKOR:" + str(skor)) 
+[/CODE]
+
+Tambahkan ke dalam kode kita seperti ini:
+[IMAGE]
+concert.png
+[/IMAGE]
+
+
+Sekarang, kita akan menambahkan kondisi kalah satu lagi, yaitu ketiak player keluar dari area permainan 🚧
+
+Tambahkan kode berikut ke dalam game loop
+[CODE]
+if abs(player.xcor()) > 200 or abs(player.ycor()) > 200:
+    skor_board.clear()
+    skor_board.write("LOSE -  SKOR:" + str(skor)) 
+    run = False
+[/CODE]
+Kode di atas akan membatasi player kita, jika dia keluar dari layar maka game akan berhenti dan pesan Lose akan keluar :)
+
+Letakkan kodenya seperti berikut:
+
+[IMAGE]
+dfdfsdfa.png
+[/IMAGE]
+
+Sekarang game kita sudah memiliki aturan kalah yang lengkap 🎮.
+
+===
+
+STEP=Penutup 🎉
+
+Selamat! Kalian telah berhasil membuat game Zombie Survival 🧟 menggunakan Python Turtle 🎮.
+
+[IMAGE]
+demo.gif
+[/IMAGE]
+
+
+Dalam proyek ini, kalian telah mempelajari banyak konsep penting, seperti:
+
+✅ Membuat Class dan Object
+
+✅ Menggunakan Inheritance dari Turtle
+
+✅ Mengatur Input Keyboard
+
+✅ Menggunakan List untuk menyimpan banyak objek
+
+✅ Membuat AI sederhana yang mengejar Player
+
+✅ Mendeteksi Tabrakan (Collision Detection)
+
+✅ Membuat Sistem Skor
+
+✅ Membuat Game Loop
+
+---
+
+Sekarang saatnya berkreasi! 🚀
+
+Coba modifikasi game kalian agar menjadi lebih unik dan menarik.
+
+💡 Beberapa ide yang bisa kalian coba:
+
+🎨 Mengubah warna Player dan Zombie
+
+👾 Mengganti bentuk karakter dengan shape lain
+
+🌳 Menambahkan pohon, batu, rumah, atau dekorasi lainnya menggunakan Turtle
+
+🗺️ Membuat desain arena sendiri
+
+⚡ Membuat Zombie yang bergerak lebih cepat
+
+❤️ Menambahkan sistem nyawa
+
+🏆 Menambahkan High Score
+
+⭐ Menambahkan item atau power-up yang bisa dikumpulkan Player
+
+🧟 Membuat beberapa jenis Zombie dengan warna dan kemampuan yang berbeda
+
+Tidak ada jawaban yang benar atau salah dalam membuat game. Semakin banyak ide yang kalian coba, semakin banyak hal baru yang akan kalian pelajari 😄.
+
+Teruslah bereksperimen, berkreasi, dan jangan takut mencoba hal-hal baru. Siapa tahu, game sederhana yang kalian buat hari ini bisa menjadi awal dari game yang jauh lebih besar di masa depan! 🚀🎮
+
+Sampai jumpa di proyek berikutnya! 👋😄

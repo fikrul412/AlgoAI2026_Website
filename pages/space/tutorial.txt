@@ -1,0 +1,704 @@
+TITLE=Space Shooter 🚀 
+
+===
+
+STEP=Gambaran Umum
+
+🚀 Selamat datang di proyek Space Shooter!
+
+Dalam proyek ini, kita akan membuat game arcade sederhana menggunakan
+Python dan Pygame.
+
+Pemain akan mengendalikan pesawat luar angkasa, menghindari musuh,
+menembakkan peluru, dan mengumpulkan skor sebanyak mungkin.
+
+[IMAGE]
+demo.gif
+[/IMAGE]
+
+Fitur yang akan dibuat:
+
+[LIST] 🚀 Player yang dapat bergerak 
+👾 Musuh standar 
+🛸 Musuh zig-zag
+🎯 Sistem peluru 
+💥 Collision Detection 
+🏆 Score Counter 
+☠️ Game Over Screen [/LIST]
+
+===
+
+STEP=Buat Folder Proyek
+
+<b> Untuk membuat folder proyek coding, perhatikan video berikut: </b>
+
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/vzsCxCaa2Jg"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+
+===
+
+STEP=Install Library yang Dibutuhkan
+
+<b> Untuk panduan cara menginstall library Python bisa dilihat pada video berikut. </b>
+
+~
+
+Daftar library yang harus diinstall ada di bawah videonya.
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/fQNr8KxG6yY"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+
+~
+
+Pada proyek ini, kita akan menggunakan:
+
+[LIST]
+🎮 Pygame untuk membuat game
+🖼️ Menampilkan gambar dan background
+⌨️ Membaca input keyboard
+💥 Mendeteksi tabrakan antar objek
+[/LIST]
+
+Daftar library yang harus diinstall:
+
+[CODE]
+pip install pygame
+[/CODE]
+
+Verifikasi instalasi:
+
+[CODE]
+pip list
+[/CODE]
+
+Pastikan library berikut muncul pada daftar yang ditampilkan:
+
+[LIST]
+✅ pygame
+[/LIST]
+
+Jika Pygame sudah berhasil terinstall, kita siap membuat game Space Shooter 🚀
+
+===
+
+STEP=Menyiapkan Aset yang Diperlukan
+
+Sebelum mulai membuat game, kita perlu menyiapkan beberapa aset yang akan digunakan seperti background, player, musuh, peluru, dan font.
+
+Kalian dapat mengunduh seluruh aset proyek melalui link berikut:
+
+<a  target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/1Yu74iIzHBIlg6QTkn-3noN1V3mmxdnwD?usp=sharing">
+📁 Download Aset Proyek
+</a>
+
+~
+
+Setelah aset berhasil didownload, pindahkan seluruh file tersebut ke dalam folder proyek kalian.
+
+<b> Jika masih bingung cara memindahkan file ke dalam folder proyek di VS Code, kalian dapat melihat video berikut: </b>
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/AgVrzL1jpw4"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+~
+
+Atau jika ingin lebih kreatif, kalian juga dapat membuat aset sendiri menggunakan website Pixel Art berikut: 
+<a target="_blank" rel="noopener noreferrer" href="https://www.pixilart.com">
+🎨 PixilArt
+</a>
+
+Dengan membuat aset sendiri, kalian dapat mengubah tampilan pesawat, musuh, background, maupun peluru sesuai imajinasi kalian 🚀.
+
+<b> Pastikan semua aset yang diperluakan, seperti gambar player, gambar musuh, font, background dan yang lainnya sudah kalian siapakan di projek VSCode kalian sebelum kita lanjut ke tahap selanjutnya :). </b>
+
+[IMAGE]
+files.png
+[/IMAGE]
+
+===
+
+STEP=Membuat layar Pygame
+
+Tahap yang pertama kali harus kita lakukan adalah membuat layar dari game kita. Untuk Membuat layar dari game kita akan menggunakan kode berikut:
+
+[CODE]
+from pygame import *
+from random import randint
+WIN_WIDTH = 800
+WIN_HEIGHT = 600
+layar = display.set_mode((WIN_WIDTH, WIN_HEIGHT))
+display.set_caption("Shooter Game")
+cur = "menu"
+fps = time.Clock()
+run = True
+while run:
+    fps.tick(60)
+    if cur == "menu":
+        for e in event.get():
+            if e.type == QUIT:
+                run = False    
+    if cur == "gameplay":
+        for e in event.get():
+            if e.type == QUIT:
+                run = False    
+    display.update()
+[/CODE]
+
+Kalian letakkan di file python kita.
+
+[IMAGE]
+res.png
+[/IMAGE]
+
+
+Jika kalian jalankan kode tersebut akan muncul layar kosong seperti berikut:
+
+
+[IMAGE]
+blank.png
+[/IMAGE]
+
+
+===
+
+STEP=Menambahkan Background dan Menu
+
+
+Kita akan membuat background dan menu dari game kita. Pastika kalian sudah menyiapakan gambar backgroundnya.
+
+[IMAGE]
+prepare_bg.png
+[/IMAGE]
+
+Kita akan tambahkan gambar kita menggunakan  <b> image.load() </b> dan <b> transform.scale() </b> untuk mengubah ukuran gambarnya. Setelah itu, tampilkan menggunakan <b> layar.blit() </b> 😁.
+
+[IMAGE]
+addBG.png
+[/IMAGE]
+
+
+Jika dijalankan kodenya, Background akan muncul seperti berikut:
+[IMAGE]
+resBG.png
+[/IMAGE]
+
+Berikutnya, kita akan menambahkan pesan untuk memulai permainan dengan menekan SPASI. Pertama, siapkan dulu font yang ingin digunakan seperti pada gambar berikut.
+[IMAGE]
+reqfont.png
+[/IMAGE]
+
+Selanjutnya kita nyalakan fitur font dengan <b> font.init() </b> dan membaca font-nya dengan <b> font.Font() </b> dengan ukuran 30px.
+[IMAGE]
+createFont.png
+[/IMAGE]
+
+Buat pesan "Click Space to Start" dengan <b> font.render() </b> dan tampilkan ke "menu" dengan cara seperti sebelumnya.
+
+[IMAGE]
+placeStart.png
+[/IMAGE]
+
+Terakhir kita akan tambahkan kode utuk mendeteksi jika tombo Spasi ditekan, makan game akan pindah layar ke "gameplay".
+
+[IMAGE]
+pindahlayar.png
+[/IMAGE]
+
+Jalankan dan cek apakah jika ditekan spasi game dan berpindah ke layar gameplay (walaupun gameplaynya masih kosong) 😁.
+
+[IMAGE]
+ClickStart.png
+[/IMAGE]
+
+
+===
+
+STEP=Menambahkan Objek Game (Karakter Game)
+
+Sekarang, kita akan menambhkan objek-objek di dalam game kita 😁
+
+Di dalam python untuk membuat objek kita memerlukan template/resepnya dulu 📜. 
+Resep untuk membuat objek kita sebut sebagai class (<i> kalau masih bingung tentang apa itu class gpp, masih bisa lanjut  </i> 😀) 
+
+[IMAGE]
+classIllust.png
+[/IMAGE]
+
+Kita akan membuat class GameSprite 👾, class ini kita gunakan sebagai template dari semua objek di dalam game kita 😀.
+Kode di bawah adalah template untuk semua objek di dalam game kita :). Kalian bisa lihat di bagian <b> def __init__ </b> adalah tempat untuk menyimpan data-data dari objek kita. 
+
+Objek kita memiliki: gambar <b> (self.image) </b>, hitbox <b> (self.rect) </b>, x, y <b> (self.rect.x dan self.rect.y) </b>, dan kecepatan (self.speed). Selain itu, objek kita memiliki kode utnuk menampilkan diri <b> def reset() </b>
+
+[CODE]
+class GameSprite(sprite.Sprite):
+    def __init__(self, img, x, y, speed):
+        super().__init__()
+        self.image = transform.scale(image.load(img), (40, 40))
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+        self.speed = speed
+    def reset(self):
+        layar.blit(self.image, (self.rect.x, self.rect.y))
+[/CODE]
+
+
+Kita letakkan class GameSprite di dalam kode kita 😀.
+
+[IMAGE]
+gamesprite.png
+[/IMAGE]
+
+===
+
+STEP=Membuat Player
+
+Kita akan membuat Player di dalam game kita. Untuk membuat player kita akan menggunakan class GameSprite seperti yang kita buat sebelumnya 😁.
+Kita buat class player dengan <b> def update </b> di dalamnya untuk menyimpan kode-kode pergerakan player. 
+
+Untuk mendeteksi keyboard yang sedang ditekan di dalam game, kita akan menggunakan <b> key.get_pressed() </b>. 
+
+[CODE]
+class Player(GameSprite):
+    def update(self):
+        keys = key.get_pressed()
+        if keys[K_LEFT]:
+            self.rect.x -= self.speed
+        if keys[K_RIGHT]:
+            self.rect.x += self.speed
+[/CODE]
+
+Kita akan setting <b> K_LEFT </b> untuk bergerak ke kiri dengan cara kita geser koordinat x ke kiri 😀, dan sebalikanya untuk gerakan ke kanan. 
+
+Kita letakkan class Player di bawah class GameSprite
+
+[IMAGE]
+classplayer.png
+[/IMAGE]
+
+
+Setelah membuat class Player, kita akan membuat objeknya . Pastikan kalian sudah menyiapkan gambar dari karakternya 😁.
+
+[IMAGE]
+shipaaaa.png
+[/IMAGE]
+
+Kita buat objeknya dan tampilkan ke layar 👾:
+
+[IMAGE]
+objekPlayer.png
+[/IMAGE]
+
+
+Coba kalian jalankan gamenya dan cek apakah playernya sudah muncul dan bisa digerakkan :)
+
+[IMAGE]
+playerMove.png
+[/IMAGE]
+
+===
+
+STEP=Membuat Enemy
+
+Sekarang, kita akan membuat enemy di dalam game kita. Ada dua jenis enemy: Enemy standard dan Enemy spesial. Jika kalian ingin menggunakan enemy standard saja atau sebaliknya tidak apa-apa 😀
+
+[IMAGE]
+demo.gif
+[/IMAGE]
+
+<b> Membuat Enemy Standard </b>
+
+Sama seperti player, kita akan membuat class Enemy terlebih dahulu.
+
+[CODE]
+class EnemyStandard(GameSprite):
+    def update(self):
+        self.rect.y += self.speed
+        if self.rect.y > WIN_WIDTH:
+            self.rect.y = randint(-1000, -65)
+[/CODE]
+
+Class EnemyStandard akan membuat enemy bergerak kebawah dengan kembali ke atas layar jika sudah melewati bagian bawah layar 😁.
+
+Kita letakkan class EnemyStandard di bawah class Player.
+
+[IMAGE]
+classEnemyStandard.png
+[/IMAGE]
+
+Berikutnya, pastikan kalau kalian sudah menyiapkan gambar untuk EnemyStandard nya.
+
+[IMAGE]
+putEnemyStandard.png
+[/IMAGE]
+
+
+Kita akan buat grup <b> enemies </b> dengan untuk menyimpan semua EnemyStandard di dalam game kita. Gunakan <b>  def reset_enemies() </b> untuk membuat 5 musuh 👾.
+
+[CODE]
+enemies = sprite.Group()
+def reset_enemies():
+    enemies.empty()
+    for i in range(5):
+        enemies.add(EnemyStandard("enemy2.png", randint(100, WIN_WIDTH - 100), randint(-1000, -65), randint(2, 3)))
+[/CODE]
+
+Letakkan kodenya seperti berikut:
+
+[IMAGE]
+putEnemeies.png
+[/IMAGE]
+
+
+Berikutnya kita tampilkan ke dalam game dan update posisinya 😀.
+
+[IMAGE]
+putEneddfdsfdf.png
+[/IMAGE]
+
+Coba jalankan gamenya dan lihat apakah ada musuh yang muncul :D
+
+===
+
+STEP=Membuat Enemy Spesial
+
+Bagian ini optional, tapi boleh kalau kalian mau ikutin biar leibh seru. Di sini kita akan menambhakan EnemySpecial dengan gerakan yang leibh unik.
+
+<b> Berikut adalah untuk kode dari Class EnemySpecial. </b>
+
+[CODE]
+class EnemySpecial(GameSprite):
+    def __init__(self, img, x, y, speed):
+        super().__init__(img, x, y, speed)
+        self.cycle = 10
+        self.right_image = transform.rotate(self.image, 5)
+        self.left_image = transform.rotate(self.image, -5)
+        self.forward_image = self.image
+        self.shiftX = []
+        self.curStep = 1
+        for i in range(self.cycle):
+            self.shiftX.append(randint(-1, 1) * 0.6)
+    def set_default(self):
+        self.image = self.forward_image
+        self.shiftX = []
+        self.curStep = 1
+        for i in range(self.cycle):
+            self.shiftX.append(randint(-1, 1) * 0.6)
+    def update(self):
+        if self.rect.y/WIN_HEIGHT > self.curStep/self.cycle:
+            self.curStep += 1
+        if self.rect.y > 0:
+            self.rect.x += self.shiftX[self.curStep - 1]
+            if self.shiftX[self.curStep - 1] < 0:
+                self.image = self.left_image
+                self.rect.y + 0.5 * self.speed
+            elif self.shiftX[self.curStep - 1] > 0:
+                self.image = self.right_image
+                self.rect.y + 0.5 * self.speed
+            elif self.shiftX[self.curStep - 1] == 0:
+                self.image = self.forward_image
+        self.rect.y += self.speed
+        if self.rect.y > WIN_HEIGHT:
+            self.rect.x = randint(100, WIN_WIDTH - 100)
+            self.rect.y =randint(-500, -100)
+            self.set_default()
+[/CODE]
+
+<b> Bagaimana EnemySpecial Bekerja? 🤔 </b>
+
+Class EnemySpecial sebenarnya mirip dengan EnemyStandard karena sama-sama bergerak dari atas ke bawah. Bedanya, EnemySpecial dapat bergerak ke kiri dan kanan secara acak sehingga lebih sulit ditembak oleh pemain 😎.
+
+Saat EnemySpecial dibuat, program akan membuat daftar arah gerakan secara acak menggunakan kode berikut:
+
+[CODE]
+self.shiftX.append(randint(-1, 1) * 0.6)
+[/CODE]
+
+Nilai yang mungkin dihasilkan adalah:
+
+[LIST]
+⬅️ -0.6 → Bergerak ke kiri
+⬆️ 0 → Bergerak lurus
+➡️ 0.6 → Bergerak ke kanan
+[/LIST]
+
+Misalnya program menghasilkan daftar seperti berikut:
+
+[CODE]
+[-0.6, 0, 0.6, -0.6, 0, 0.6, 0, -0.6, 0, 0.6]
+[/CODE]
+
+Daftar tersebut akan menjadi "rencana perjalanan" dari enemy selama turun ke bawah layar.
+
+
+Untuk mengetahui kapan enemy harus berganti arah, kita menggunakan variabel:
+
+[CODE]
+self.cycle = 10
+[/CODE]
+
+Artinya layar dibagi menjadi 10 bagian.
+
+Setiap kali enemy melewati salah satu bagian tersebut, nilai <b> curStep </b> akan bertambah:
+
+[CODE]
+if self.rect.y/WIN_HEIGHT > self.curStep/self.cycle:
+    self.curStep += 1
+[/CODE]
+
+Dengan cara ini enemy akan menggunakan arah berikutnya yang ada di dalam list <b> shiftX </b>.
+
+~
+
+Selanjutnya enemy bergerak secara horizontal menggunakan kode berikut:
+
+[CODE]
+self.rect.x += self.shiftX[self.curStep - 1]
+[/CODE]
+
+Jika nilai pada list adalah:
+
+[LIST]
+⬅️ Negatif → Bergerak ke kiri
+➡️ Positif → Bergerak ke kanan
+⬆️ Nol → Tetap lurus
+[/LIST]
+
+Karena arah gerak selalu berubah-ubah, maka pola pergerakan enemy akan terlihat lebih unik dibanding EnemyStandard.
+
+~
+
+Agar gerakannya terlihat lebih realistis, gambar enemy juga akan sedikit dimiringkan ke arah gerakannya.
+
+Jika bergerak ke kiri:
+
+[CODE]
+self.image = self.left_image
+[/CODE]
+
+Jika bergerak ke kanan:
+
+[CODE]
+self.image = self.right_image
+[/CODE]
+
+Jika bergerak lurus:
+
+[CODE]
+self.image = self.forward_image
+[/CODE]
+
+Hasilnya enemy akan terlihat seperti sedang bermanuver di luar angkasa 🚀.
+
+~
+
+Ketika enemy sudah melewati bagian bawah layar, enemy akan muncul kembali dari atas dengan pola gerakan yang baru.
+
+[CODE]
+if self.rect.y > WIN_HEIGHT:
+    self.rect.x = randint(100,WIN_WIDTH - 100)
+    self.rect.y = randint(-500,-100)
+    self.set_default()
+
+
+[/CODE]
+
+Fungsi <b> set_default() </b> akan membuat daftar arah baru secara acak sehingga setiap kemunculan enemy terasa berbeda.
+
+Dengan mekanisme ini, EnemySpecial menjadi lebih sulit diprediksi dan membuat permainan menjadi lebih menantang 🎮.
+
+<b> Kembali ke kode kita, kita akan terapkan ini ke dalam game kita </b> 😀
+
+[IMAGE]
+enemySpecial.png
+[/IMAGE]
+
+
+Kita buat lagi grup <b>special_enemies</b> untuk menyimpan semua EnemySpecial kita.
+
+[IMAGE]
+specialanemeisgen.png
+[/IMAGE]
+
+
+Terakhir, kita tampilkan ke layar dan update posisinya.
+
+[IMAGE]
+spefialkkndgdsnkg.png
+[/IMAGE]
+
+Coba jalankan gamenya dan lihat apakah ada musuh special yang muncul :D
+
+===
+
+STEP=Membuat Sistem Menembak
+
+Sekarang, kita akan membuat player kita bisa menembak 🚀. Seperti sebelumnya, pastikan kalian sudah menyiapkan gambar pelurunya 😁.
+
+[IMAGE]
+bulletimage.png
+[/IMAGE]
+
+Sama seperti sebelum-sebelumnya, kita akan membuat classnya dulu 😀. Berikut adalah kode untuk class Bullet 🎯.
+[CODE]
+class Bullet(GameSprite):
+    def __init__(self, img, x, y, speed):
+        super().__init__(img, x, y, speed)
+        self.image = transform.scale(image.load(img), (3, 10))
+        self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
+    def update(self):
+        self.rect.y -= self.speed
+        if self.rect.y < 0:
+            self.kill()
+[/CODE]
+
+Kita akan letakkan kodenya seperti berikut:
+
+[IMAGE]
+bulletclass.png
+[/IMAGE]
+
+Buat grup pelurunya:
+
+[IMAGE]
+bulletfgroup.png
+[/IMAGE]
+
+Grup ini akan digunakan untuk menyimpan seluruh peluru yang ditembakkan oleh player 🎯.
+
+Buat mekanisme tembakannya 🚀:
+
+[IMAGE]
+eventSpace.png
+[/IMAGE]
+
+Pada bagian ini, setiap kali tombol SPACE ditekan, game akan membuat peluru baru tepat di depan pesawat pemain 😎.
+
+Tampilkan dan gerakkan daftar pelurunya ✨:
+[IMAGE]
+updateandshowbullet.png
+[/IMAGE]
+
+Coba jalankan gamenya dan lihat apakah pelurunya muncul saat kalian menekan tombol SPACE 😁.
+
+===
+
+STEP=Membuat Sistem Tabrakan
+
+Ada dua jenis tabrakan yang terjadi di dalam game kita 💥:
+
+[LIST]
+🚀💥👾 Tabrakan antara single objek dan grup objek.
+
+🎯💥👾 Tabrakan antara grup objek dengan grup objek yang lain.
+[/LIST]
+
+Contoh tabarakan antara single objek dengan grup objek adalah tabarakan antara player dengan grup_enemy. Sedangkan untuk tabrakan antara grup adalah tabrakan antara grup peluru dengan grup enemy 😎.
+
+
+Untuk mendeteksi tabrakan antara single objek dan grup objek kita menggunakan <b> sprite.spritecollide() </b>, sedangkan untuk tabarakan antar gurp kita menggunakan <b> sprite.groupcollide() </b> 😁.
+
+Berikut untuk deteksi tabrakan antar enemy dan player:
+
+[IMAGE]
+playerenemycol.png
+[/IMAGE]
+
+Kita akan kembalikan playernya ke menu jika terjadi tabrakan. Selain itu, kita reset enemnymya (<i> Jika kalian punya EnemySpecial, reset juga di sini dan tambahkan juga kode serupa, tetapi dengan <b> special_enemies </b></i>)😁
+
+Berikutnya, kita deteksi sistem tabrakan antara peluru dengan musuh.
+
+[IMAGE]
+bulletenemies.png
+[/IMAGE]
+
+Dari kode tersebut, bisa kita lihat jika terjadi tabarakan kita akan membuat musuh baru dari atas layar (<i>Jika kalian punya class EnemySpecial, tambahkan juga kode serupa, tetapi dengan <b> special_enemies </b></i>)😁
+
+Sekarang, coba kalian jalankan kodenya dan lihat apakah sudah bisa mendeteksi tabrakan antara player, musuh, dan peluru. :D
+
+===
+
+STEP=Penutup 🎉
+
+Selamat! 🎉 Kalian telah berhasil membuat game Space Shooter menggunakan Python dan Pygame 🚀.
+
+Pada proyek ini, kalian telah mempelajari banyak konsep penting yang sering digunakan dalam pembuatan game, seperti:
+
+[LIST]
+🚀 Menggerakkan player menggunakan keyboard
+👾 Membuat enemy dengan pola gerakan yang berbeda
+🎯 Membuat sistem peluru
+💥 Mendeteksi tabrakan antar objek
+📦 Menggunakan Sprite dan Sprite Group
+🎮 Membuat game loop menggunakan Pygame
+[/LIST]
+
+Meskipun game ini terlihat sederhana, konsep yang kalian pelajari merupakan dasar dari banyak game yang lebih besar dan lebih kompleks 😎.
+
+~
+
+Sekarang giliran kalian untuk mengembangkan game ini menjadi lebih menarik! Berikut beberapa fitur yang bisa kalian coba tambahkan sendiri 😀
+
+[LIST]
+🎵 Background Music
+🔊 Sound Effect saat menembak
+💥 Animasi ledakan ketika musuh terkena peluru
+❤️ Sistem nyawa (Lives)
+🏆 High Score System
+⭐ Power Up
+⚡ Rapid Fire
+🛡 Shield
+👾 Boss Battle
+🌌 Level yang semakin sulit
+🎨 Membuat desain pesawat dan musuh sendiri
+[/LIST]
+
+Berikut beberapa kode dan fitur Pygame yang bisa kalian pelajari lebih lanjut:
+
+[LIST]
+🎵 pygame.mixer.music → Memutar musik background
+🔊 pygame.mixer.Sound → Menambahkan sound effect
+🖼 pygame.transform.rotate → Memutar gambar
+✨ pygame.transform.scale → Mengubah ukuran gambar
+⏱ pygame.time.get_ticks → Membuat timer
+⌨️ pygame.key.get_pressed → Membaca keyboard
+💥 sprite.spritecollide → Deteksi tabrakan objek
+🎯 sprite.groupcollide → Deteksi tabrakan antar grup
+[/LIST]
+
+Jangan takut bereksperimen dan mencoba ide-ide baru 😁. Banyak game terkenal berawal dari proyek sederhana seperti ini.
+
+Siapa tahu, game berikutnya yang kalian buat akan memiliki:
+
+[LIST]
+🚀 Banyak jenis pesawat
+👾 Puluhan jenis musuh
+💣 Senjata yang berbeda-beda
+🌍 Banyak level
+🏅 Sistem achievement
+🌐 Mode multiplayer
+[/LIST]
+
+Terus berlatih, terus bereksperimen, dan selamat berkarya! 🎮✨
+
+===

@@ -1,0 +1,303 @@
+TITLE=Object Detection dengan YOLO 🚀
+
+===
+
+STEP=Gambaran Umum
+
+🎉 Selamat datang di proyek Object Detection dengan YOLO!
+
+Dalam tutorial ini, kalian akan belajar cara membuat aplikasi AI yang dapat mendeteksi berbagai objek secara real-time menggunakan webcam 📷.
+
+Kita akan menggunakan sebuah model Artificial Intelligence bernama YOLO (You Only Look Once), salah satu teknologi Computer Vision yang paling populer saat ini 😎.
+
+Aplikasi yang akan kita buat mampu mengenali berbagai objek seperti manusia, botol, kursi, laptop, handphone, hewan, dan masih banyak lagi.
+
+[IMAGE]
+cth.gif
+[/IMAGE]
+
+===
+
+STEP=Apa Itu Computer Vision?
+
+Sebelum mulai coding, yuk kenalan dulu dengan Computer Vision! 🧐
+
+Computer Vision adalah cabang Artificial Intelligence (AI) yang memungkinkan komputer memahami gambar dan video.
+
+Dengan Computer Vision, komputer dapat:
+
+[LIST]
+😀 Mendeteksi wajah manusia
+🚗 Mengenali kendaraan
+🐶 Mengenali hewan
+📦 Mengenali berbagai benda
+✋ Melacak gerakan tangan
+📝 Membaca tulisan dari gambar
+[/LIST]
+
+Teknologi ini digunakan di banyak aplikasi modern seperti:
+
+[LIST]
+📱 Face Unlock pada smartphone
+🚘 Mobil tanpa pengemudi
+🏪 Kamera keamanan pintar
+📦 Sistem sortir barang otomatis
+🎮 Game berbasis kamera
+📸 Filter media sosial
+[/LIST]
+
+===
+
+STEP=Bagaimana Computer Vision Bekerja?
+
+Secara sederhana, hampir semua aplikasi Computer Vision memiliki alur kerja yang mirip.
+
+[IMAGE]
+steps.jpg
+[/IMAGE]
+Dalam proyek ini kita akan menggunakan:
+
+[LIST]
+📷 OpenCV untuk membaca webcam
+🤖 YOLO untuk mendeteksi objek
+🖥 Python untuk menampilkan hasilnya
+[/LIST]
+
+Memahami alur ini sangat penting karena hampir semua proyek Computer Vision menggunakan konsep yang sama.
+===
+
+
+STEP=Mengenal OpenCV
+OpenCV (Open Source Computer Vision Library)  merupakan library yang digunakan untuk mengolah gambar dan video menggunakan Python maupun bahasa pemrograman lainnya.
+
+
+[IMAGE]
+opencv.png
+[/IMAGE]
+
+Library ini sangat populer di bidang Computer Vision karena menyediakan banyak fitur yang memudahkan kita untuk membuat aplikasi berbasis kamera.
+
+Dengan OpenCV, kita dapat:
+
+[LIST]
+📷 Mengakses webcam
+🖼 Membaca dan menyimpan gambar
+🎥 Memproses video
+✂ Memotong gambar (Crop)
+🔍 Mendeteksi objek
+🎨 Menggambar kotak, garis, dan teks
+🤖 Menjadi jembatan antara kamera dan model AI
+[/LIST]
+
+Dalam proyek ini, OpenCV akan bertugas untuk:
+
+[LIST]
+📷 Mengambil gambar dari webcam
+🎥 Membaca video secara real-time
+📤 Mengirim gambar ke model YOLO
+📦 Menampilkan hasil deteksi ke layar
+❌ Menutup kamera saat aplikasi selesai
+[/LIST]
+
+===
+
+STEP=Mengenal YOLO
+
+YOLO (You Only Look Once) merupakan model AI yang dirancang untuk mendeteksi objek dengan sangat cepat dan akurat.
+
+YOLO memiliki jenis model yang berbeda-beda dan bisa digunakan untuk berbagai macam fungsi :D.
+
+[IMAGE]
+examples.jpg
+[/IMAGE]
+
+Untuk tutorial ini kita akan menggunakan Model bawaan YOLO utuk mendeteksi objek di dalam gambar/video 😁.
+===
+
+STEP=Buat Folder Proyek
+
+<b> Untuk membuat folder proyek coding, perhatikan video berikut: </b>
+
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/vzsCxCaa2Jg"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+===
+
+STEP=Install Library yang dibutuhkan
+
+<b> Untuk panduan cara menginstall libray Python bisa dilihat pada video berikut. </b>
+
+~
+
+
+Daftar library yang harus diinstall ada di bawah videonya.
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+    <iframe
+        src="https://www.youtube.com/embed/fQNr8KxG6yY"
+        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+
+~  
+
+Pada proyek ini, kita akan menggunakan:
+
+[LIST]
+📷 OpenCV untuk mengakses webcam dan menampilkan video
+🤖 Ultralytics YOLO untuk melakukan deteksi objek
+📊 Numpy untuk membantu pemrosesan data
+[/LIST]
+
+Daftar library yang harus diinstall:
+
+[CODE]
+pip install ultralytics
+pip install opencv-python
+pip install numpy
+[/CODE]
+
+Verifikasi instalasi:
+
+[CODE]
+pip list
+[/CODE]
+
+Pastikan library berikut muncul pada daftar yang ditampilkan:
+
+[LIST]
+✅ ultralytics
+✅ opencv-python
+✅ numpy
+[/LIST]
+
+Jika semua library sudah berhasil terinstall, kita siap membuat aplikasi Object Detection menggunakan YOLO 🚀
+===
+
+STEP=Mendeteksi Gambar/Video dengan Open CV
+
+Kita akan membuat tahap pertama dari aplikasi kita, yaitu membaca sumber Gambar/Video. 
+[IMAGE]
+step1.png
+[/IMAGE]
+
+Untuk tahap ini kita akan menggunakan kamera di laptop atau di komputer kita sebagi sumber Video.
+Namun, kalau kalian ingin menggunakan video <b> .mp4 </b> atau gambar <b> .jpg, .png etc </b> itu juga bisa :D.
+
+
+Pertama, kita import dulu semua library yang kita perlukan, dan kita tentukan sumber vidoenya.
+
+[IMAGE]
+yolo1.png
+[/IMAGE]
+
+Gunakan kode di atas kalau kalian ingin pakai kamera sebagai sumbernya.
+
+[IMAGE]
+yolo1alt.png
+[/IMAGE]
+
+Gunakan kode di atas kalau kalian ingin pakai video sebagai sumbernya (pastiin videonya sudah ada di dalam folder proyek).
+
+
+Tahap berikutnya adalah kita akan menampilkan sumber video kita ke layar. Caranya seperti berikut:
+
+[IMAGE]
+step2.png
+[/IMAGE]
+
+Kita  gunakan <b> cv.namedWindow </b>  untuk  membuat layar jendala kita. Kemudian kita update layar jendelanya dengan looping dan kita detiksi keyboard yang ditekan dengan <b> cv.waitKey(0) </b>.
+
+Kita akan terus update kamera kita setiap 30ms dan ketika menekan tombol "q" keluar dari aplikasi dengan kode di bawah:
+
+[IMAGE]
+step3.png
+[/IMAGE]
+
+Hasilnya akan seperti ini:
+
+[IMAGE]
+laptop.png
+[/IMAGE]
+
+
+Atau kalau kalian menggunakan video sebagai sumbernya (contohnya seperti kode di bawah):
+[IMAGE]
+lame.png
+[/IMAGE]
+
+Hasilnya akan seperti ini:
+[IMAGE]
+res.png
+[/IMAGE]
+
+
+<h3> INGAT APAPUN SUMBER YANG KALIAN PAKAI KALAU KELUAR APLIKASI TEKAN TOMBOL "Q" SESUAI YANG UDAH KITA KODE :)" </h3>
+
+===
+
+STEP=Menggunakan YOLO untuk Mendeteksi Objek di Video Kita
+
+Sekarang kita akan menggunakan YOLO untuk mendeteksi objek di dalam video kita :D. 
+[IMAGE]
+yoloss.png
+[/IMAGE]
+
+Kalau kalian lihat di kode sebelumnya, kita menggunakan YOLO "yolo11n.pt". 
+[IMAGE]
+see.png
+[/IMAGE]
+Ini model YOLO yang digunakan untuk mendeteksi berbagai objek. Kalian juga bisa menggunakan model YOLO yang lain yang bisa kalian lihat di <a target="_blank" rel="noopener noreferrer" href ="https://docs.ultralytics.com/models"> Models Supported by Ultralytics </a> atau kalian juga bisa mencari model-model custom buatan orang lain di internet.
+
+
+Kembali ke topik, sekarng kita akan memproses gambar di video kita untuk mendeteksi objek. 
+[IMAGE]
+predict.png
+[/IMAGE]
+
+Kita hanya perlu memproses gambarnya ke dalam fungsi <b> predict()</b> dari model YOLO kita :D dan jika kalian jalankan  kodenya, dia akan mendeteksi objek di dalam video kalian.
+
+[IMAGE]
+lap.png
+[/IMAGE]
+
+===
+
+STEP=Penutup 🎉
+
+Hebat! Kalian telah berhasil membuat aplikasi Object Detection menggunakan YOLO dan OpenCV 🚀.
+
+Pada proyek ini kalian sudah mempelajari:
+
+[LIST]
+🤖 Cara menggunakan model YOLO
+📷 Cara membaca webcam menggunakan OpenCV
+🎥 Cara membaca video dari file
+📦 Cara mendeteksi objek secara real-time
+🏷 Cara menampilkan hasil deteksi ke layar
+[/LIST]
+
+Meskipun proyek ini terlihat sederhana, teknologi yang kalian gunakan merupakan dasar dari banyak sistem AI modern yang digunakan di dunia nyata 😎.
+
+Setelah memahami dasar Object Detection, kalian bisa mencoba mengembangkan proyek ini menjadi lebih canggih.
+
+Beberapa ide yang bisa kalian coba:
+
+[LIST]
+😊 Face Detection → Mendeteksi wajah manusia
+🧍 Pose Detection → Mendeteksi posisi tubuh manusia
+✋ Hand Tracking → Mendeteksi gerakan tangan
+🚗 Vehicle Counter → Menghitung jumlah kendaraan yang lewat
+🏪 People Counter → Menghitung jumlah orang dalam ruangan
+🐶 Pet Detector → Mendeteksi hewan peliharaan
+📝 Text Reader → Membaca tulisan dari kamera menggunakan OCR
+🎨 Smart Camera → Menambahkan filter atau efek otomatis
+[/LIST]
